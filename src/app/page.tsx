@@ -49,7 +49,7 @@ function HomeContent({
           <span>
             {liveMode
               ? "Live ingestion is active. Updates are grouped and source-linked."
-              : "No verified live feed is connected. The ticker is inactive in this demo."}
+              : "No live stories have been published yet. This ticker is inactive while stories await editorial review."}
           </span>
           <span className="visually-hidden">Ticker paused.</span>
         </div>
@@ -110,7 +110,7 @@ function HomeContent({
             <div className="section-heading">
               <h2 id="latest-heading">Latest</h2>
               <span className="quiet-note">
-                {liveMode ? "Recently published" : "Live updates are not configured"}
+                {liveMode ? "Recently published" : "Awaiting editorial review"}
               </span>
             </div>
             <div className="latest-list">

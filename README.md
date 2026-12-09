@@ -1,6 +1,6 @@
 # Signal Ledger
 
-An editorial technology-news prototype built with Next.js, TypeScript, and Tailwind CSS. Its sample stories are clearly marked DEMO; no live feeds are active.
+An editorial technology-news site built with Next.js, TypeScript, and Tailwind CSS. Publisher feed items stay private until an editor reviews and publishes them.
 
 ## Run locally
 
@@ -20,4 +20,4 @@ Open `http://localhost:3000`. The demo runs without API keys or a database.
 
 ## Current publishing status
 
-The approved source registry and RSS ingestion path include 16 verified feeds. The live homepage switches to published database records once Supabase is configured; otherwise it safely stays in demo mode. Ingestion requires a Supabase project and `CRON_SECRET`, and an authenticated editorial dashboard is still pending.
+The source registry has 15 enabled feeds; TechCrunch is disabled after returning HTTP 403. Ingestion stores items as pending review. Editors sign in at `/editor` through the allowlisted Supabase Auth account, and only published stories appear on public pages and RSS. See [Local setup and deployment](docs/setup-deployment.md) for required environment variables and migrations.

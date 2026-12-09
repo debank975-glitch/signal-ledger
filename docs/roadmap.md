@@ -2,8 +2,9 @@
 
 ## Release 1 — Safe publishing foundation
 
-- Finish database-backed story rendering and story metadata.
-- Build authenticated editorial tools to approve, feature, hide, flag, and correct stories.
+- Render published stories on the homepage, categories, search, story pages, and RSS.
+- Provide allowlisted Supabase Auth editorial sign-in and review, publish, hide, and restore actions.
+- Record editorial decisions in the database audit log.
 - Add approved-source synchronization, source-term review records, and auditable feed enablement.
 - Add integration tests for feed parsing, host validation, deduplication, database failures, and editorial state transitions.
 - Keep every story private until source attribution and editorial review requirements pass.
@@ -32,4 +33,6 @@
 
 ## Current blockers to a production news launch
 
-The current release is a DEMO prototype. No feed terms have been cleared, every feed is disabled, published database content is not yet rendered by the site, and there is no authenticated editorial dashboard. Resolve these before describing Signal Ledger as a live news service.
+The live publishing workflow requires migration `20261209140000_add_editorial_review_rpc.sql`, `SUPABASE_ANON_KEY`, `EDITORIAL_ADMIN_EMAILS`, and at least one invited/created Supabase Auth editor account. Confirm these are configured in the deployed environment before using `/editor`.
+
+The enabled feeds still require an outlet-by-outlet terms review. TechCrunch remains disabled after returning HTTP 403. The public site remains noindexed with an empty sitemap until published content, source attribution, corrections contact, metadata, and the launch checklist have been reviewed.

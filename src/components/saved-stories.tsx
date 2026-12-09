@@ -36,7 +36,7 @@ export function SavedStories() {
   if (!savedStories.length) {
     return (
       <p className="empty-state">
-        You have no saved demo stories. Use the Save control on a story card;
+        You have no saved stories. Use the Save control on a story card;
         saved items stay in this browser.
       </p>
     );

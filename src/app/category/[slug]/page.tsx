@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { DemoNotice } from "@/components/demo-notice";
 import { StoryCard } from "@/components/story-card";
 import { categories, demoStories, getCategory, type Story } from "@/lib/content";
+import {
+  filterStoriesByDateRange,
+  getPublishedStoriesByCategory,
+} from "@/lib/db/published-content";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -34,15 +39,13 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   return (
     <main id="main-content" className="content-main">
       <div className="page-width">
-        <DemoNotice />
         <header className="page-heading">
           <div className="breadcrumb">
             <Link href="/">Home</Link> / {category.name}
           </div>
           <h1>{category.name}</h1>
           <p>
-            Reporting, research, launches, and context. This demo shows layout
-            examples only; it is not a live news feed.
+            Published reports appear with direct links to their original sources.
           </p>
         </header>
 
@@ -50,7 +53,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           <section aria-labelledby="category-stories-heading">
             <div className="section-heading">
               <h2 id="category-stories-heading">Stories</h2>
-              <span className="quiet-note">Demo results · not current news</span>
+              <span className="quiet-note">Published reports and clearly marked examples</span>
             </div>
             <Suspense fallback={<p className="empty-state">Loading demo stories…</p>}>
               <CategoryStories categoryName={category.name} searchParams={searchParams} />
@@ -73,24 +76,44 @@ async function CategoryStories({
   searchParams: Props["searchParams"];
 }) {
   const filters = await searchParams;
-  const stories: Story[] = demoStories.filter((story) => {
+  await connection();
+  const liveStories = await getPublishedStoriesByCategory(categoryName);
+  const sourceStories = filterStoriesByDateRange(
+    liveStories.length > 0 ? liveStories : demoStories,
+    filters.date ?? "any",
+  );
+  const stories: Story[] = sourceStories.filter((story) => {
     if (story.category !== categoryName) return false;
-    return !filters.label || filters.label === "all" || filters.label === story.label;
+    if (filters.label && filters.label !== "all" && filters.label !== story.label) {
+      return false;
+    }
+    if (
+      filters.source &&
+      !story.sourceName?.toLowerCase().includes(filters.source.trim().toLowerCase())
+    ) {
+      return false;
+    }
+    return true;
   });
 
   if (!stories.length) {
     return (
       <p className="empty-state">
-        No demo stories match this category and filter. Live items will appear
-        after verified sources are configured.
+        No published stories or demo examples match this category and filter.
       </p>
     );
   }
 
   return (
-    <div className="story-grid">
-      {stories.map((story) => <StoryCard key={story.id} story={story} />)}
-    </div>
+    <>
+      <DemoNotice live={liveStories.length > 0} />
+      {liveStories.length > 0 && (
+        <p className="quiet-note">{stories.length} published stories</p>
+      )}
+      <div className="story-grid">
+        {stories.map((story) => <StoryCard key={story.id} story={story} />)}
+      </div>
+    </>
   );
 }
 
@@ -103,19 +126,30 @@ async function CategoryFilters({ searchParams }: { searchParams: Props["searchPa
         Label
         <select name="label" defaultValue={filters.label ?? "all"}>
           <option value="all">All labels</option>
+          <option value="BREAKING">Breaking</option>
+          <option value="ANALYSIS">Analysis</option>
+          <option value="OPINION">Opinion</option>
+          <option value="RESEARCH">Research</option>
+          <option value="PRESS RELEASE">Press release</option>
+          <option value="EXPLAINER">Explainer</option>
           <option value="DEMO">Demo placeholder</option>
         </select>
       </label>
       <label>
         Source
-        <select name="source" defaultValue={filters.source ?? "all"} disabled>
-          <option value="all">No verified sources configured</option>
-        </select>
+        <input
+          name="source"
+          type="search"
+          defaultValue={filters.source ?? ""}
+          placeholder="Publisher name"
+        />
       </label>
       <label>
         Date range
-        <select name="date" defaultValue={filters.date ?? "any"} disabled>
-          <option value="any">No publication dates in demo</option>
+        <select name="date" defaultValue={filters.date ?? "any"}>
+          <option value="any">Any time</option>
+          <option value="week">Past week</option>
+          <option value="month">Past month</option>
         </select>
       </label>
       <button type="submit">Apply filters</button>

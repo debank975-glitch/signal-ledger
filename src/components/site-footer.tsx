@@ -14,7 +14,7 @@ export function SiteFooter() {
             <span>Signal <b>Ledger</b></span>
           </Link>
           <p>Technology, verified.</p>
-          <p className="footer-note">Demo edition · No live news feeds are connected.</p>
+          <p className="footer-note">Source-linked technology coverage.</p>
         </div>
         <div>
           <h2>About</h2>

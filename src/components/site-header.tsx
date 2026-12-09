@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { type FormEvent, useEffect, useMemo, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { categories, demoStories } from "@/lib/content";
+import { categories } from "@/lib/content";
 
 export function SiteHeader() {
   const [query, setQuery] = useState("");
-  const [focused, setFocused] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const router = useRouter();
 
@@ -21,14 +20,6 @@ export function SiteHeader() {
       document.documentElement.removeAttribute("data-theme");
     }
   }, []);
-
-  const suggestions = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    if (!normalized) return [];
-    return demoStories
-      .filter((story) => story.title.toLowerCase().includes(normalized))
-      .slice(0, 3);
-  }, [query]);
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -73,12 +64,6 @@ export function SiteHeader() {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            onFocus={() => setFocused(true)}
-            onBlur={(event) => {
-              if (!event.currentTarget.form?.contains(event.relatedTarget)) {
-                setFocused(false);
-              }
-            }}
             placeholder="Search technology news"
             autoComplete="off"
           />
@@ -88,20 +73,6 @@ export function SiteHeader() {
               <path d="m15.5 15.5 4 4" />
             </svg>
           </button>
-          {focused && suggestions.length > 0 && (
-            <div className="search-suggestions">
-              <p>Demo suggestions</p>
-              {suggestions.map((story) => (
-                <Link
-                  key={story.id}
-                  href={`/story/${story.slug}`}
-                  onMouseDown={(event) => event.preventDefault()}
-                >
-                  {story.title}
-                </Link>
-              ))}
-            </div>
-          )}
         </form>
 
         <div className="header-actions">

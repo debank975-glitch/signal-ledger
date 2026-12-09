@@ -6,7 +6,7 @@ export function DemoNotice({ live = false }: { live?: boolean }) {
       <strong>DEMO MODE</strong>
       <span>
         These sample cards are illustrative placeholders, not real or current
-        news. No live sources are connected.
+        news. Published reports appear after editorial review.
       </span>
     </aside>
   );

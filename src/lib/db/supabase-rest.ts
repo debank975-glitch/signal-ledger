@@ -62,3 +62,13 @@ export async function supabaseRequest<T>(
   const payload: unknown = JSON.parse(responseText);
   return payload as T;
 }
+
+export async function supabaseRpc<T>(
+  procedure: "publish_editorial_story",
+  parameters: Record<string, unknown>,
+): Promise<T> {
+  return supabaseRequest<T>(`rpc/${procedure}`, {
+    method: "POST",
+    body: parameters,
+  });
+}

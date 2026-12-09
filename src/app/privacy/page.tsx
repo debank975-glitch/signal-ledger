@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { DemoNotice } from "@/components/demo-notice";
 
 export const metadata: Metadata = {
   title: "Privacy & cookies",
@@ -10,31 +9,36 @@ export default function PrivacyPage() {
   return (
     <main id="main-content" className="content-main">
       <div className="page-width">
-        <DemoNotice />
         <header className="page-heading">
           <div className="breadcrumb">Privacy & cookies</div>
           <h1>Your privacy</h1>
-          <p>This demo does not include third-party analytics or advertising.</p>
+          <p>This site does not use advertising or third-party analytics.</p>
         </header>
         <div className="info-content">
           <h2>Local preferences</h2>
           <p>
-            Theme selection and saved demo stories are stored in browser
+            Theme selection and saved story IDs are stored in browser
             local storage. They are not sent to a server. Clearing site data
             removes them.
           </p>
+          <h2>Editorial account</h2>
+          <p>
+            Editorial sign-in is restricted to the configured account and is
+            handled by Supabase Auth. The editor session uses a secure,
+            HTTP-only cookie in production. Public account registration is not
+            available.
+          </p>
           <h2>Subscriptions and analytics</h2>
           <p>
-            Newsletter signup, account registration, push notifications, and
-            analytics are not enabled in this demo. No email address is
-            collected through the site.
+            Newsletter signup, push notifications, and analytics are not
+            enabled. The site does not collect email addresses from readers.
           </p>
           <h2>Cookies</h2>
           <p>
-            The demo does not set advertising or analytics cookies. Hosting
-            infrastructure may process standard request data; production
-            deployment should publish the provider-specific retention details
-            before launch.
+            The site does not set advertising or analytics cookies. Supabase
+            processes editorial authentication and database requests. Hosting
+            providers may process standard request data under their own privacy
+            policies.
           </p>
         </div>
       </div>

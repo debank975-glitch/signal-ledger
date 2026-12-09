@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { DemoNotice } from "@/components/demo-notice";
 import { StoryCard } from "@/components/story-card";
 import { demoStories, type Story } from "@/lib/content";
+import { getPublishedStories } from "@/lib/db/published-content";
 
 export const metadata: Metadata = {
   title: "Search",
-  description: "Search Signal Ledger demo stories.",
+  description: "Search published technology reporting from Signal Ledger.",
   robots: { index: false, follow: false },
 };
 
@@ -18,11 +20,10 @@ export default function SearchPage({ searchParams }: Props) {
   return (
     <main id="main-content" className="content-main">
       <div className="page-width">
-        <DemoNotice />
         <header className="page-heading">
           <div className="breadcrumb">Search</div>
           <h1>Search the coverage</h1>
-          <p>Search currently includes clearly labeled demo placeholders only.</p>
+          <p>Search published summaries and their original publisher attribution.</p>
         </header>
         <form className="search-page-form" action="/search" method="get" role="search">
           <label className="visually-hidden" htmlFor="query">Search terms</label>
@@ -39,8 +40,11 @@ export default function SearchPage({ searchParams }: Props) {
 
 async function SearchResults({ searchParams }: Props) {
   const { q = "", topic = "", label = "" } = await searchParams;
+  await connection();
   const term = q.trim().toLowerCase();
-  const results: Story[] = demoStories.filter((story) => {
+  const liveStories = await getPublishedStories(500);
+  const sourceStories = liveStories.length > 0 ? liveStories : demoStories;
+  const results: Story[] = sourceStories.filter((story) => {
     const matchesText =
       !term ||
       `${story.title} ${story.summary} ${story.category}`.toLowerCase().includes(term);
@@ -51,9 +55,18 @@ async function SearchResults({ searchParams }: Props) {
 
   return (
     <>
+      <DemoNotice live={liveStories.length > 0} />
       <div className="section-heading">
-        <h2>{term ? `Results for “${q}”` : "Demo stories"}</h2>
-        <span className="quiet-note">{results.length} results · not current news</span>
+        <h2>
+          {term
+            ? `Results for “${q}”`
+            : liveStories.length
+              ? "Latest published stories"
+              : "Demo stories"}
+        </h2>
+        <span className="quiet-note">
+          {results.length} {liveStories.length ? "published results" : "demo results"}
+        </span>
       </div>
       {results.length ? (
         <div className="story-grid">
@@ -61,7 +74,7 @@ async function SearchResults({ searchParams }: Props) {
         </div>
       ) : (
         <p className="empty-state">
-          No demo stories match that search. Live search is not connected.
+          No published stories match that search.
         </p>
       )}
     </>
