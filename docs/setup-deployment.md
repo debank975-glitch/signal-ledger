@@ -55,7 +55,7 @@ $rng.GetBytes($bytes)
 [Convert]::ToBase64String($bytes)
 ```
 
-Set the generated value as `CRON_SECRET` in the deployment environment. `vercel.json` schedules `GET /api/ingest` every 15 minutes. Vercel sends the configured `CRON_SECRET` as a bearer token; see the [Vercel Cron Jobs documentation](https://vercel.com/docs/schedules/cron-jobs).
+Set the generated value as `CRON_SECRET` in the deployment environment. On Vercel Hobby, `vercel.json` schedules `GET /api/ingest` once daily at 08:00 UTC (Vercel may run it within the scheduled hour). Vercel sends the configured `CRON_SECRET` as a bearer token; see the [Vercel Cron Jobs documentation](https://vercel.com/docs/schedules/cron-jobs).
 
 New feed items are saved as `pending-review` and `UNCLASSIFIED`; no story is published automatically. Visit `/editor`, sign in with the allowlisted Supabase Auth account, review all publisher links, write or verify a summary, choose a category and label, then publish. Hide unsuitable items from the queue; hidden items can be restored. Each review action is recorded in `editorial_events`.
 
