@@ -34,9 +34,9 @@ create table if not exists public.story_clusters (
   featured boolean not null default false,
   reading_time_minutes integer check (reading_time_minutes between 1 and 120),
   search_document tsvector generated always as (
-    setweight(to_tsvector('english', coalesce(display_title, '')), 'A') ||
-    setweight(to_tsvector('english', coalesce(summary, '')), 'B') ||
-    setweight(to_tsvector('english', coalesce(array_to_string(tags, ' '), '')), 'C')
+    setweight(to_tsvector('english'::regconfig, coalesce(display_title, '')), 'A') ||
+    setweight(to_tsvector('english'::regconfig, coalesce(summary, '')), 'B') ||
+    setweight(to_tsvector('english'::regconfig, coalesce(array_to_string(tags, ' '), '')), 'C')
   ) stored,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
