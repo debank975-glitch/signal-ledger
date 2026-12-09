@@ -1,4 +1,6 @@
-export function DemoNotice() {
+export function DemoNotice({ live = false }: { live?: boolean }) {
+  if (live) return null;
+
   return (
     <aside className="demo-notice" role="note">
       <strong>DEMO MODE</strong>

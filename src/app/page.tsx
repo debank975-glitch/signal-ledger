@@ -1,20 +1,34 @@
 import Link from "next/link";
 import { DemoNotice } from "@/components/demo-notice";
 import { StoryCard } from "@/components/story-card";
-import { categories, demoStories } from "@/lib/content";
+import { categories, demoStories, type Story } from "@/lib/content";
+import { getPublishedStories } from "@/lib/db/published-content";
 
-export default function Home() {
-  const [hero, ...remainingStories] = demoStories;
+export default async function Home() {
+  let liveStories: Story[] = [];
+  try {
+    liveStories = await getPublishedStories(24);
+  } catch (error) {
+    console.error("Could not load published stories:", error);
+  }
+
+  const stories = liveStories.length > 0 ? liveStories : demoStories;
+  const liveMode = liveStories.length > 0;
+  const [hero, ...remainingStories] = stories;
   const latestStories = remainingStories.slice(0, 4);
 
   return (
     <main id="main-content" className="home-main">
       <div className="page-width">
-        <DemoNotice />
+        <DemoNotice live={liveMode} />
 
         <div className="breaking-strip" role="note">
           <strong>BREAKING</strong>
-          <span>No verified live feed is connected. The ticker is inactive in this demo.</span>
+          <span>
+            {liveMode
+              ? "Live ingestion is active. Updates are grouped and source-linked."
+              : "No verified live feed is connected. The ticker is inactive in this demo."}
+          </span>
           <span className="visually-hidden">Ticker paused.</span>
         </div>
 
@@ -23,13 +37,16 @@ export default function Home() {
             <article className="hero-story">
               <div className="hero-story__content">
                 <div className="story-meta">
-                  <span className="label-chip label-chip--demo">DEMO</span>
+                  <span className={hero.demo ? "label-chip label-chip--demo" : "label-chip"}>
+                    {hero.demo ? "DEMO" : hero.label}
+                  </span>
                   <span>{hero.category}</span>
                 </div>
                 <h1 id="top-story-heading">{hero.title}</h1>
                 <p>{hero.summary}</p>
                 <Link className="text-link" href={`/story/${hero.slug}`}>
-                  Explore this demo layout <span aria-hidden="true">→</span>
+                  {hero.demo ? "Explore this demo layout" : "Read the source report"}
+                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
               <div className="hero-art" role="img" aria-label="Abstract technology illustration placeholder">
@@ -44,8 +61,9 @@ export default function Home() {
                 available.
               </p>
               <div className="coverage-empty">
-                No publisher reports are connected in this demo. We do not
-                invent source links or coverage counts.
+                {liveMode
+                  ? "Coverage comparisons will be expanded as more outlet reports are ingested."
+                  : "No publisher reports are connected in this demo. We do not invent source links or coverage counts."}
               </div>
             </aside>
           </section>
@@ -54,7 +72,9 @@ export default function Home() {
         <section className="top-stories" aria-labelledby="top-stories-heading">
           <div className="section-heading">
             <h2 id="top-stories-heading">Top stories</h2>
-            <span className="quiet-note">Illustrative demo cards</span>
+            <span className="quiet-note">
+              {liveMode ? "Published source reports" : "Illustrative demo cards"}
+            </span>
           </div>
           <div className="story-grid">
             {remainingStories.slice(0, 3).map((story) => (
@@ -67,7 +87,9 @@ export default function Home() {
           <section aria-labelledby="latest-heading">
             <div className="section-heading">
               <h2 id="latest-heading">Latest</h2>
-              <span className="quiet-note">Live updates are not configured</span>
+              <span className="quiet-note">
+                {liveMode ? "Recently published" : "Live updates are not configured"}
+              </span>
             </div>
             <div className="latest-list">
               {latestStories.map((story) => (

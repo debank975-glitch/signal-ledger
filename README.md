@@ -20,4 +20,4 @@ Open `http://localhost:3000`. The demo runs without API keys or a database.
 
 ## Current publishing status
 
-The approved source registry and RSS ingestion path are implemented, but every feed remains disabled pending rights review. Ingestion requires a Supabase project and `CRON_SECRET`. The current site does not yet read published records from the database or include an authenticated editorial dashboard, so it is a prototype—not a production live-news service.
+The approved source registry and RSS ingestion path include 16 verified feeds. The live homepage switches to published database records once Supabase is configured; otherwise it safely stays in demo mode. Ingestion requires a Supabase project and `CRON_SECRET`, and an authenticated editorial dashboard is still pending.

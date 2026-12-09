@@ -34,7 +34,7 @@ export type Story = {
   updatedAt: string | null;
   imageUrl: string | null;
   imageCredit: string | null;
-  demo: true;
+  demo: boolean;
 };
 
 export const demoStories: Story[] = [

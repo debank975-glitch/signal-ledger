@@ -23,10 +23,10 @@ export default function SourcesPage() {
         </header>
         <div className="info-content">
           <p>
-            No feeds are active. Endpoints marked as checked returned a
-            publisher-identified RSS or Atom feed, but their reuse terms still
-            need review. Other entries remain listed as approved source
-            candidates, with no endpoint guessed or enabled.
+            Sixteen publisher feeds have returned valid RSS or Atom XML and
+            are enabled for ingestion once Supabase and the protected cron
+            secret are configured. The Guardian feed is currently blocked by
+            HTTP 403 and remains off. Other entries have no verified endpoint.
           </p>
           {sourceTiers.map((tier) => (
             <section className="source-tier" key={tier.id} aria-labelledby={`tier-${tier.id}`}>

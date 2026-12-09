@@ -16,7 +16,9 @@ export function StoryCard({
       </div>
       <div className="story-card__body">
         <div className="story-meta">
-          <span className="label-chip label-chip--demo">DEMO</span>
+          <span className={story.demo ? "label-chip label-chip--demo" : "label-chip"}>
+            {story.demo ? "DEMO" : story.label}
+          </span>
           <span>{story.category}</span>
         </div>
         <h3>
