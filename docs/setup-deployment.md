@@ -36,7 +36,7 @@ npm start
 Copy-Item .env.example .env.local
 ```
 
-Set `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` from the project settings. The service-role key must remain server-only: never prefix it with `NEXT_PUBLIC_`, expose it to browser code, or commit `.env.local`.
+Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SECRET_KEY` from the project settings. The app also accepts the legacy `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` names. Keep the secret key server-only: never prefix it with `NEXT_PUBLIC_`, expose it to browser code, or commit `.env.local`.
 
 Set `EDITORIAL_ADMIN_EMAILS` to a comma-separated allowlist of Supabase Auth editor emails (for example, `editor@example.com`). Only those accounts can use `/editor`; public registration is not provided. Set `SITE_URL` to the actual site origin for the RSS channel and `EDITORIAL_CONTACT_EMAIL` to a monitored editorial address before publishing contact information.
 
@@ -64,7 +64,7 @@ The homepage, category pages, search, story pages, and RSS feed show published n
 ## Deploy to Vercel
 
 1. Import the repository and leave the Vercel **Root Directory** at the repository root.
-2. Add `SITE_URL`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CRON_SECRET`, `EDITORIAL_CONTACT_EMAIL`, and `EDITORIAL_ADMIN_EMAILS` to the appropriate Vercel environments. Keep the service-role key server-only.
+2. Add `SITE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `CRON_SECRET`, `EDITORIAL_CONTACT_EMAIL`, and `EDITORIAL_ADMIN_EMAILS` to the appropriate Vercel environments. The app also accepts the legacy anon/service-role variable names; keep the secret key server-only.
 3. Deploy the site and confirm `/api/health`, `/sources`, `/editor/login`, `/robots.txt`, and `/rss.xml`.
 4. Sign in at `/editor`, publish a reviewed story, and verify its homepage/category/story/RSS display and source attribution.
 5. Keep the site noindexed until the editorial team has completed the pre-launch checks below.

@@ -58,7 +58,10 @@ function toStory(row: ClusterRow): Story {
 async function queryPublishedStories(
   query: Record<string, string>,
 ): Promise<Story[]> {
-  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (
+    !process.env.SUPABASE_URL ||
+    !(process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY)
+  ) {
     return [];
   }
 

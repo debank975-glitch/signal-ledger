@@ -8,11 +8,13 @@ export function GET() {
     enabledFeedCount: enabledFeeds.length,
     databaseConfigured: Boolean(
       process.env.SUPABASE_URL &&
-      process.env.SUPABASE_SERVICE_ROLE_KEY,
+        (process.env.SUPABASE_SECRET_KEY ||
+          process.env.SUPABASE_SERVICE_ROLE_KEY),
     ),
     editorialAuthConfigured: Boolean(
       process.env.SUPABASE_URL &&
-        process.env.SUPABASE_ANON_KEY &&
+        (process.env.SUPABASE_PUBLISHABLE_KEY ||
+          process.env.SUPABASE_ANON_KEY) &&
         process.env.EDITORIAL_ADMIN_EMAILS,
     ),
     ingestionSecretConfigured: Boolean(process.env.CRON_SECRET),

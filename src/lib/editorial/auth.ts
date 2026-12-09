@@ -29,7 +29,8 @@ export type EditorSignInResult =
 
 function getAuthConfig(): AuthConfig | null {
   const projectUrl = process.env.SUPABASE_URL;
-  const anonKey = process.env.SUPABASE_ANON_KEY;
+  const anonKey =
+    process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY;
   const allowedEmails = (process.env.EDITORIAL_ADMIN_EMAILS ?? "")
     .split(",")
     .map((email) => email.trim().toLowerCase())

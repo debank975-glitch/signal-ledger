@@ -33,6 +33,6 @@
 
 ## Current blockers to a production news launch
 
-The live publishing workflow requires migration `20261209140000_add_editorial_review_rpc.sql`, `SUPABASE_ANON_KEY`, `EDITORIAL_ADMIN_EMAILS`, and at least one invited/created Supabase Auth editor account. Confirm these are configured in the deployed environment before using `/editor`.
+The live publishing workflow requires migration `20261209140000_add_editorial_review_rpc.sql`, `SUPABASE_PUBLISHABLE_KEY` (or legacy `SUPABASE_ANON_KEY`), `EDITORIAL_ADMIN_EMAILS`, and at least one invited/created Supabase Auth editor account. Confirm these are configured in the deployed environment before using `/editor`.
 
 The enabled feeds still require an outlet-by-outlet terms review. TechCrunch remains disabled after returning HTTP 403. The public site remains noindexed with an empty sitemap until published content, source attribution, corrections contact, metadata, and the launch checklist have been reviewed.

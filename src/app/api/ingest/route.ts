@@ -25,9 +25,15 @@ export async function GET(request: Request) {
     );
   }
 
-  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (
+    !process.env.SUPABASE_URL ||
+    !(process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY)
+  ) {
     return Response.json(
-      { error: "Ingestion requires SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY." },
+      {
+        error:
+          "Ingestion requires SUPABASE_URL and SUPABASE_SECRET_KEY (or SUPABASE_SERVICE_ROLE_KEY).",
+      },
       { status: 503 },
     );
   }

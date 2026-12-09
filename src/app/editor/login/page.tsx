@@ -23,7 +23,7 @@ async function LoginPanel({ searchParams }: Props) {
   const { error } = await searchParams;
   const message =
     error === "setup"
-      ? "Editorial sign-in is not configured. Set SUPABASE_ANON_KEY and EDITORIAL_ADMIN_EMAILS in the server environment."
+      ? "Editorial sign-in is not configured. Set SUPABASE_PUBLISHABLE_KEY (or SUPABASE_ANON_KEY) and EDITORIAL_ADMIN_EMAILS in the server environment."
       : error === "unavailable"
         ? "The sign-in service is temporarily unavailable. Please try again."
         : error
