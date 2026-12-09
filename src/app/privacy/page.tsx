@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy & cookies",
-  description: "Privacy information for Signal Ledger.",
+  description: "Privacy information for Pulse News.",
 };
 
 export default function PrivacyPage() {

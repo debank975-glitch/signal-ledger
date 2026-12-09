@@ -48,13 +48,13 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="header-top page-width">
-        <Link className="wordmark" href="/" aria-label="Signal Ledger home">
+        <Link className="wordmark" href="/" aria-label="Pulse News home">
           <span className="wordmark__symbol" aria-hidden="true">
             <i />
             <i />
             <i />
           </span>
-          <span>Signal <b>Ledger</b></span>
+          <span>Pulse <b>News</b></span>
         </Link>
 
         <form className="search-form" role="search" onSubmit={submitSearch}>

@@ -4,7 +4,7 @@ import { DemoNotice } from "@/components/demo-notice";
 
 export const metadata: Metadata = {
   title: "Corrections & updates",
-  description: "Signal Ledger's corrections and updates policy.",
+  description: "Pulse News' corrections and updates policy.",
 };
 
 export default function CorrectionsPage() {

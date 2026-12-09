@@ -16,7 +16,7 @@ import {
 } from "@/lib/editorial/data";
 
 export const metadata: Metadata = {
-  title: "Editorial desk",
+  title: "Admin dashboard",
   robots: { index: false, follow: false },
 };
 
@@ -64,8 +64,8 @@ async function EditorPanel({ searchParams }: Props) {
     <main id="main-content" className="editor-page page-width">
       <header className="editor-header">
         <div>
-          <p className="eyebrow">SIGNAL LEDGER · EDITORIAL</p>
-          <h1>Review incoming stories</h1>
+          <p className="eyebrow">PULSE NEWS · ADMIN</p>
+          <h1>Publish and manage stories</h1>
           <p>Signed in as {editor.email}. Feed items are not published until reviewed here.</p>
         </div>
         <form action={signOut}>
@@ -74,14 +74,14 @@ async function EditorPanel({ searchParams }: Props) {
       </header>
 
       <p className="editor-policy">
-        Review the source article, write or verify the summary, choose an accurate
-        category and label, then publish. Only the headline, your summary, and
-        source attribution appear on Signal Ledger.
+        For each story, check the publisher links, edit the headline and summary,
+        choose the summary attribution, category, and label, then click
+        <strong> Publish story</strong>. Published stories appear on the public site.
       </p>
       {message && <p className="editor-alert" role="status">{message}</p>}
 
       <div className="section-heading">
-        <h2>Pending review</h2>
+        <h2>Stories to review</h2>
         <span className="quiet-note">{stories.length} items shown · maximum 100</span>
       </div>
 
@@ -101,8 +101,9 @@ async function EditorPanel({ searchParams }: Props) {
             return (
               <article className="editor-story" key={story.id}>
                 <header>
-                  <p className="eyebrow">Pending review</p>
+                  <p className="eyebrow">Pending review · Publisher links</p>
                   <h2>{story.display_title}</h2>
+                  <p>Open and check the original article before publishing.</p>
                   <ul className="editor-source-list">
                     {story.source_articles.map((article) => (
                       <li key={article.canonical_url}>
@@ -121,6 +122,7 @@ async function EditorPanel({ searchParams }: Props) {
                 </header>
 
                 <form action={publishAction} className="editor-form editor-story-form">
+                  <h3>Publication details</h3>
                   <label>
                     Headline
                     <input

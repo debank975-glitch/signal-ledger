@@ -4,7 +4,7 @@ import { approvedSources, sourceTiers } from "@/config/sources";
 
 export const metadata: Metadata = {
   title: "Our sources",
-  description: "How Signal Ledger approves and identifies sources.",
+  description: "How Pulse News approves and identifies sources.",
 };
 
 export default function SourcesPage() {

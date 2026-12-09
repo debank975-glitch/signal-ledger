@@ -1,4 +1,4 @@
-# Signal Ledger
+# Pulse News
 
 An editorial technology-news site built with Next.js, TypeScript, and Tailwind CSS. Publisher feed items stay private until an editor reviews and publishes them.
 

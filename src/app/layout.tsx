@@ -5,12 +5,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Signal Ledger — Technology, verified",
-    template: "%s | Signal Ledger",
+    default: "Pulse News — Technology, verified",
+    template: "%s | Pulse News",
   },
   description:
     "Independent-minded coverage of artificial intelligence and technology, with transparent sourcing and direct links.",
-  applicationName: "Signal Ledger",
+  applicationName: "Pulse News",
   icons: { icon: "/favicon.svg" },
   robots: { index: false, follow: false },
 };

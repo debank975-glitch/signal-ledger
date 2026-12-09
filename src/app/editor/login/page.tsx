@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { signIn } from "@/app/editor/actions";
 
 export const metadata: Metadata = {
-  title: "Editor sign in",
+  title: "Admin sign in",
   robots: { index: false, follow: false },
 };
 
@@ -33,9 +33,9 @@ async function LoginPanel({ searchParams }: Props) {
   return (
     <main id="main-content" className="editor-page page-width">
       <section className="editor-login">
-        <p className="eyebrow">SIGNAL LEDGER · EDITORIAL</p>
-        <h1>Editor sign in</h1>
-        <p>Access is limited to invited editors on the configured allowlist.</p>
+        <p className="eyebrow">PULSE NEWS · ADMIN</p>
+        <h1>Admin sign in</h1>
+        <p>Only invited Pulse News administrators can access story publishing.</p>
         {message && <p className="editor-alert" role="alert">{message}</p>}
         <form action={signIn} className="editor-form">
           <label>

@@ -4,7 +4,7 @@ import { DemoNotice } from "@/components/demo-notice";
 
 export const metadata: Metadata = {
   title: "Editorial standards",
-  description: "Signal Ledger's sourcing, verification, and labeling standards.",
+  description: "Pulse News' sourcing, verification, and labeling standards.",
 };
 
 export default function StandardsPage() {
@@ -40,7 +40,7 @@ export default function StandardsPage() {
           </p>
           <h2>Publisher rights</h2>
           <p>
-            Original reporting belongs to its publisher. Signal Ledger
+            Original reporting belongs to its publisher. Pulse News
             aggregates limited metadata, summarizes where appropriate, and
             links readers to the source; it does not republish full articles.
           </p>

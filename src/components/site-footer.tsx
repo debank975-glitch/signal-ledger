@@ -11,14 +11,15 @@ export function SiteFooter() {
               <i />
               <i />
             </span>
-            <span>Signal <b>Ledger</b></span>
+            <span>Pulse <b>News</b></span>
           </Link>
           <p>Technology, verified.</p>
           <p className="footer-note">Source-linked technology coverage.</p>
         </div>
         <div>
           <h2>About</h2>
-          <Link href="/about">About Signal Ledger</Link>
+          <Link href="/about">About Pulse News</Link>
+          <Link href="/admin">Admin sign in</Link>
           <Link href="/saved">Saved stories</Link>
           <Link href="/sources">Our sources</Link>
           <Link href="/standards">Editorial standards</Link>
@@ -37,7 +38,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="page-width footer-bottom">
-        <span>Signal Ledger</span>
+        <span>Pulse News</span>
         <span>All publisher reporting remains the property of its original source.</span>
       </div>
     </footer>

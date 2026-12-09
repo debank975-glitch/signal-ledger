@@ -32,7 +32,7 @@ export async function GET(request: Request) {
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>Signal Ledger</title>
+    <title>Pulse News</title>
     <link>${origin}</link>
     <description>Published technology reporting with direct links to original sources.</description>
     <language>en</language>

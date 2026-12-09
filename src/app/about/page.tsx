@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "About Signal Ledger and its editorial mission.",
+  description: "About Pulse News and its editorial mission.",
 };
 
 export default function AboutPage() {
@@ -14,7 +14,7 @@ export default function AboutPage() {
           <div className="breadcrumb">About</div>
           <h1>Technology, verified.</h1>
           <p>
-            Signal Ledger is designed to make important technology coverage
+            Pulse News is designed to make important technology coverage
             easier to find, understand, and trace back to its original source.
           </p>
         </header>

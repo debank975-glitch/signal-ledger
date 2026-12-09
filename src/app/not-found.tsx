@@ -8,7 +8,7 @@ export default function NotFound() {
           <div className="breadcrumb">404 · Page not found</div>
           <h1>This page is not here.</h1>
           <p>The address may be incorrect, or the page may have moved.</p>
-          <Link className="text-link" href="/">Return to Signal Ledger →</Link>
+          <Link className="text-link" href="/">Return to Pulse News →</Link>
         </header>
       </div>
     </main>

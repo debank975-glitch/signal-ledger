@@ -3,7 +3,7 @@ import { DemoNotice } from "@/components/demo-notice";
 
 export const metadata: Metadata = {
   title: "Contact & submit a tip",
-  description: "Contact Signal Ledger or report a story error.",
+  description: "Contact Pulse News or report a story error.",
 };
 
 export default function ContactPage() {

@@ -87,7 +87,7 @@ async function StoryContent({ params }: Props) {
                 </p>
                 <p>
                   When live coverage is connected, this space will distinguish
-                  Signal Ledger&apos;s original summary from the publisher&apos;s
+                  Pulse News&apos; original summary from the publisher&apos;s
                   reporting and include source references and any necessary
                   corrections.
                 </p>
@@ -102,7 +102,7 @@ async function StoryContent({ params }: Props) {
                 <h2>Editorial summary</h2>
                 <p>{story.summary}</p>
                 <p>
-                  This is Signal Ledger&apos;s summary of the linked report. The
+                  This is Pulse News&apos; summary of the linked report. The
                   full article remains with its original publisher.
                 </p>
               </>

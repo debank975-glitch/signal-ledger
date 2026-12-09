@@ -8,7 +8,7 @@ import { getPublishedStories } from "@/lib/db/published-content";
 
 export const metadata: Metadata = {
   title: "Search",
-  description: "Search published technology reporting from Signal Ledger.",
+  description: "Search published technology reporting from Pulse News.",
   robots: { index: false, follow: false },
 };
 
