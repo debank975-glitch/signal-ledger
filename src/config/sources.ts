@@ -92,7 +92,7 @@ const approvedSources: SourceConfig[] = [
     feedUrl: "https://techcrunch.com/feed/",
     articleHosts: ["techcrunch.com", "www.techcrunch.com"],
     feedStatus: "ready",
-    ingestionEnabled: true,
+    ingestionEnabled: false,
   },
   {
     slug: "ars-technica",

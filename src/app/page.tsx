@@ -1,10 +1,22 @@
+import { Suspense } from "react";
 import Link from "next/link";
+import { connection } from "next/server";
 import { DemoNotice } from "@/components/demo-notice";
 import { StoryCard } from "@/components/story-card";
 import { categories, demoStories, type Story } from "@/lib/content";
 import { getPublishedStories } from "@/lib/db/published-content";
 
-export default async function Home() {
+export default function Home() {
+  return (
+    <Suspense fallback={<HomeContent stories={demoStories} liveMode={false} />}>
+      <LiveHomeContent />
+    </Suspense>
+  );
+}
+
+async function LiveHomeContent() {
+  await connection();
+
   let liveStories: Story[] = [];
   try {
     liveStories = await getPublishedStories(24);
@@ -14,6 +26,16 @@ export default async function Home() {
 
   const stories = liveStories.length > 0 ? liveStories : demoStories;
   const liveMode = liveStories.length > 0;
+  return <HomeContent stories={stories} liveMode={liveMode} />;
+}
+
+function HomeContent({
+  stories,
+  liveMode,
+}: {
+  stories: Story[];
+  liveMode: boolean;
+}) {
   const [hero, ...remainingStories] = stories;
   const latestStories = remainingStories.slice(0, 4);
 
