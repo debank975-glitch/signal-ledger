@@ -39,9 +39,11 @@ export async function supabaseRequest<T>(
 
   const headers = new Headers({
     apikey: serviceKey,
-    authorization: `Bearer ${serviceKey}`,
     accept: "application/json",
   });
+  if (!serviceKey.startsWith("sb_secret_")) {
+    headers.set("authorization", `Bearer ${serviceKey}`);
+  }
   if (options.body !== undefined) headers.set("content-type", "application/json");
   if (options.prefer) headers.set("prefer", options.prefer);
 
