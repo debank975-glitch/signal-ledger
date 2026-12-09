@@ -80,13 +80,28 @@ async function EditorPanel({ searchParams }: Props) {
       </p>
       {message && <p className="editor-alert" role="status">{message}</p>}
 
-      <div className="section-heading">
+      <nav className="editor-tabs" aria-label="Admin sections">
+        <a className="editor-tab editor-tab--active" href="#publish" aria-current="page">
+          Publish <span className="editor-tab-count">{stories.length}</span>
+        </a>
+        <a className="editor-tab" href="#hidden-stories-heading">
+          Hidden <span className="editor-tab-count">{hiddenStories.length}</span>
+        </a>
+      </nav>
+
+      <div className="section-heading" id="publish">
         <h2>Stories to review</h2>
         <span className="quiet-note">{stories.length} items shown · maximum 100</span>
       </div>
 
       {stories.length === 0 ? (
-        <p className="empty-state">No stories are waiting for review.</p>
+        <div className="editor-empty-state">
+          <h3>No stories ready to publish</h3>
+          <p>
+            New articles arrive from approved feeds and appear here for review.
+            There are no publish buttons until a story is waiting in this queue.
+          </p>
+        </div>
       ) : (
         <div className="editor-story-list">
           {stories.map((story) => {
@@ -171,7 +186,9 @@ async function EditorPanel({ searchParams }: Props) {
                     </select>
                   </label>
                   <div className="editor-actions">
-                    <button type="submit">Publish story</button>
+                    <button className="editor-publish-button" type="submit">
+                      Publish this story on Pulse News
+                    </button>
                     <button
                       className="editor-secondary-button"
                       type="submit"

@@ -1510,6 +1510,63 @@ button {
   color: var(--muted);
 }
 
+.editor-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.editor-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  color: var(--muted);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.editor-tab--active {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--brand-on);
+}
+
+.editor-tab-count {
+  display: inline-grid;
+  min-width: 24px;
+  min-height: 24px;
+  place-items: center;
+  padding-inline: 5px;
+  border-radius: 999px;
+  background: var(--page);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.editor-empty-state {
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.editor-empty-state h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.editor-empty-state p {
+  max-width: 620px;
+  margin: 0;
+  color: var(--muted);
+}
+
 .editor-story-list {
   display: grid;
   gap: 24px;
@@ -1615,6 +1672,12 @@ button {
 .editor-secondary-button {
   background: transparent;
   color: var(--brand);
+}
+
+.editor-form .editor-publish-button {
+  min-height: 52px;
+  padding-inline: 22px;
+  font-size: 16px;
 }
 
 .editor-alert {
